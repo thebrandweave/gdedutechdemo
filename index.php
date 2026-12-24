@@ -764,7 +764,7 @@ $categories = $conn->query($categories_query)->fetch_all(MYSQLI_ASSOC);
 
                 <!-- Center Person Image -->
                 <div class="hero-person-wrapper">
-                    <img src="./assets/images/christmas-hero.jpg" alt="Merry Christmas - GD Edu Tech" class="hero-person-img">
+                    <img src="./assets/images/christmas-hero.png" alt="Merry Christmas - GD Edu Tech" class="hero-person-img">
                 </div>
 
                 <!-- Right Certified White Card -->

@@ -26,13 +26,8 @@
 /* --- Main Hero Banner Card --- */
 .hero-banner-card {
   position: relative;
-  background: linear-gradient(
-    135deg,
-    #e5ebf2 0%,
-    #f1f4f8 35%,
-    #e8edf3 68%,
-    #dce4ed 100%
-  );
+  background: url('../../assets/images/christmas-hero-bg.jpg') center center / cover no-repeat;
+  background-color: #e8edf3;
   padding: 20px 4% 10px 4%;
   box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
   overflow: hidden;
