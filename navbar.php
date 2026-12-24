@@ -202,7 +202,7 @@
     top: calc(100% - 4px);
     left: 50%;
     transform: translateX(-50%);
-    width: 70%;
+    width: 88%;
     pointer-events: none;
     user-select: none;
     z-index: 999;
