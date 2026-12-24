@@ -27,11 +27,11 @@
 .hero-banner-card {
   position: relative;
   background: linear-gradient(
-    112deg,
-    #adc8e3 0%,
-    #cadbec 38%,
-    #dca3ab 80%,
-    #dca3ab 100%
+    135deg,
+    #e5ebf2 0%,
+    #f1f4f8 35%,
+    #e8edf3 68%,
+    #dce4ed 100%
   );
   padding: 20px 4% 10px 4%;
   box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
@@ -114,19 +114,23 @@
   font-size: 42px;
   font-weight: 800;
   line-height: 1.14;
-  color: #000000;
+  color: #1b3a22;
   margin-bottom: 16px;
   letter-spacing: -0.5px;
 }
 
 .hero-promo-title .highlight-gold {
-  color: #1d9bc1;
+  color: #b71c1c;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #b71c1c;
 }
 
 .hero-promo-sub {
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(125, 125, 125, 0.9);
+  color: #334155;
   margin-bottom: 18px;
   max-width: 380px;
 }
@@ -151,7 +155,7 @@
 .btn-explore-offer {
   display: inline-flex;
   align-items: center;
-  background: #d35850; /* Vibrant Red Button */
+  background: #b71c1c; /* Festive Christmas Red Button */
   color: #ffffff;
   font-weight: 700;
   font-size: 15px;
@@ -159,14 +163,14 @@
   border-radius: 50px;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.32);
 }
 
 .btn-explore-offer:hover {
-  background: #dc2626;
+  background: #991b1b;
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(239, 68, 68, 0.45);
+  box-shadow: 0 12px 25px rgba(183, 28, 28, 0.42);
 }
 
 /* --- Banner Slider Pagination Dots --- */
@@ -193,15 +197,15 @@
   border-color: #ffffff;
 }
 
-/* --- Center Person Image (Tall & Centered at Bottom Edge with Boomerang Animation) --- */
+/* --- Center Person Image (Tall & Centered at Bottom Edge) --- */
 .hero-person-wrapper {
   position: absolute;
   bottom: 0;
-  top: 7%;
-  left: 53%;
+  top: 13%;
+  left: 52%;
   transform: translateX(-50%);
-  height: 100%;
-  width: 510px;
+  height: 87%;
+  width: 520px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -212,9 +216,10 @@
 
 video.hero-person-img,
 .hero-person-img {
-  height: 108%;
-  max-height: 580px;
+  height: 100%;
+  max-height: 510px;
   width: auto;
+  max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
   background: transparent !important;
@@ -224,6 +229,20 @@ video.hero-person-img,
   box-shadow: none !important;
   filter: none !important;
   mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
   animation: none !important;
   transition: none !important;
 }
