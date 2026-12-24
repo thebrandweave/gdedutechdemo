@@ -151,16 +151,45 @@
 }
 
 /* --- Toggler & Mobile --- */
-.navbar-toggler { border: none; }
-.navbar-toggler-icon {
-    display: block; width: 24px; height: 2px; background: var(--text-dark);
-    position: relative; transition: background 0.3s ease;
+.navbar-toggler {
+    border: none;
+    padding: 8px;
+    box-shadow: none !important;
+    outline: none !important;
 }
-.navbar-toggler-icon::before, .navbar-toggler-icon::after {
-    content: ''; position: absolute; width: 24px; height: 2px; background: var(--text-dark); left: 0; transition: all 0.3s ease;
+.navbar-toggler-icon {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-dark);
+    background-image: none !important;
+    position: relative;
+    transition: background 0.3s ease;
+}
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--text-dark);
+    left: 0;
+    transition: all 0.3s ease;
 }
 .navbar-toggler-icon::before { top: -8px; }
-.navbar-toggler-icon::after { bottom: 8px; }
+.navbar-toggler-icon::after { top: 8px; }
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background: transparent;
+}
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
 
 @media (max-width: 991px) {
     .navbar { width: 95%; left: 2.5%; border-radius: 30px; }
@@ -169,11 +198,18 @@
     .nav-link::after { display: none; } /* Disable underline on mobile for cleaner look */
     .navbar-actions { flex-direction: column; margin-top: 15px; }
     .btn-login, .btn-signup { width: 100%; text-align: center; justify-content: center; }
+    .navbar-collapse .dropdown-menu {
+        box-shadow: none;
+        padding: 4px 0 4px 14px;
+        background: transparent;
+    }
 }
-.nav-item.dropdown:hover .dropdown-menu {
-    display: block;
-    margin-top: 0;
-     transition: 0.3s;
+@media (min-width: 992px) {
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+        transition: 0.3s;
+    }
 }
 
 .dropdown-menu {
@@ -238,7 +274,7 @@
             <img src="./Images/Logos/GD_Full_logo.png" alt="Logo" style="height: 40px;">
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -341,6 +377,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const nav = document.getElementById('dynamicNavbar');
+    const navbarToggler = nav ? nav.querySelector('.navbar-toggler') : null;
+    const navbarCollapse = document.getElementById('navbarNav');
+
     function handleScroll() {
         if (window.scrollY > 40) {
             nav.classList.add('scrolled');
@@ -350,5 +389,39 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     window.addEventListener('scroll', handleScroll);
     handleScroll();
+
+    if (navbarToggler && navbarCollapse) {
+        function hideMobileMenu() {
+            if (!navbarCollapse.classList.contains('show')) return;
+            if (window.bootstrap && bootstrap.Collapse) {
+                bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+            } else {
+                navbarCollapse.classList.remove('show');
+                navbarToggler.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Resilient fallback if Bootstrap JS is unavailable on a page
+        navbarToggler.addEventListener('click', function() {
+            if (!(window.bootstrap && bootstrap.Collapse)) {
+                const isOpen = navbarCollapse.classList.toggle('show');
+                navbarToggler.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        });
+
+        // Close mobile menu when clicking outside the navbar
+        document.addEventListener('click', function(event) {
+            if (!nav.contains(event.target) && navbarCollapse.classList.contains('show')) {
+                hideMobileMenu();
+            }
+        });
+
+        // Close mobile menu when clicking a navigation link (except dropdown toggles)
+        navbarCollapse.querySelectorAll('a.nav-link, a.dropdown-item, .navbar-actions a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                hideMobileMenu();
+            });
+        });
+    }
 });
 </script>

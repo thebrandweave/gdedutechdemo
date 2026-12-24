@@ -1541,7 +1541,7 @@ html {
 .navbar-collapse.show .nav-item {
     animation: fadeIn 0.3s ease forwards;
     opacity: 0;
-    animation-delay: calc(var(--item-index) * 0.1s);
+    animation-delay: calc(var(--item-index, 0) * 0.1s);
 }
 
 /* ==========================================================================

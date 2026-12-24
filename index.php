@@ -1420,7 +1420,12 @@ ORDER BY feedback_id DESC
 LIMIT 10
 ";
 
-$feedbacks = $conn->query($feedback_query);
+$feedbacks = false;
+try {
+    $feedbacks = $conn->query($feedback_query);
+} catch (Throwable $e) {
+    $feedbacks = false;
+}
 
 ?>
 
@@ -1444,7 +1449,7 @@ $feedbacks = $conn->query($feedback_query);
         <!-- Swiper -->
         <div class="swiper modernFeedbackSwiper pb-5" data-aos="fade-up" data-aos-delay="400">
             <div class="swiper-wrapper">
-                <?php while($row = $feedbacks->fetch_assoc()): ?>
+                <?php if ($feedbacks): while($row = $feedbacks->fetch_assoc()): ?>
                     <div class="swiper-slide h-auto">
                         <div class="modern-feedback-card h-100 p-4 rounded-4 shadow-sm bg-white border d-flex flex-column justify-content-between position-relative overflow-hidden">
                             <div class="card-glow-accent"></div>
@@ -1495,7 +1500,7 @@ $feedbacks = $conn->query($feedback_query);
                             </div>
                         </div>
                     </div>
-                <?php endwhile; ?>
+                <?php endwhile; endif; ?>
             </div>
             
             <!-- Controls -->
@@ -1562,28 +1567,9 @@ $feedbacks = $conn->query($feedback_query);
             delay: 100
         });
 
-        // Enhanced Mobile Menu Behavior
+        // Enhanced Mobile Menu & Scroll Behavior
         document.addEventListener('DOMContentLoaded', function() {
-            const navbarToggler = document.querySelector('.navbar-toggler');
             const navbarCollapse = document.querySelector('.navbar-collapse');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            // Close menu when clicking outside
-            document.addEventListener('click', function(event) {
-                const isClickInside = navbarCollapse.contains(event.target) || navbarToggler.contains(event.target);
-                if (!isClickInside && navbarCollapse.classList.contains('show')) {
-                    navbarToggler.click();
-                }
-            });
-
-            // Close menu when clicking on a link
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (navbarCollapse.classList.contains('show')) {
-                        navbarToggler.click();
-                    }
-                });
-            });
 
             // Enhanced scroll behavior
             let lastScrollTop = 0;
@@ -1603,8 +1589,10 @@ $feedbacks = $conn->query($feedback_query);
                     navbar.classList.add('navbar-dark');
                 }
 
-                // Hide/show navbar on scroll
-                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Hide/show navbar on scroll (keep visible when mobile menu is open)
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    navbar.style.transform = 'translateY(0)';
+                } else if (scrollTop > lastScrollTop && scrollTop > 100) {
                     // Scrolling down & not at the top
                     navbar.style.transform = 'translateY(-100%)';
                 } else {
@@ -2469,6 +2457,88 @@ $feedbacks = $conn->query($feedback_query);
             toggle.focus();
         }
     });
+})();
+</script>
+
+<!-- Continuous Looping Snowfall Effect -->
+<canvas id="snowfallCanvas" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998;"></canvas>
+<script>
+(function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const canvas = document.getElementById('snowfallCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let flakes = [];
+
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+
+    function createFlakes() {
+        const count = width < 768 ? 45 : 85;
+        flakes = [];
+        for (let i = 0; i < count; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.2 + 1.4,
+                speedY: Math.random() * 1.1 + 0.5,
+                drift: Math.random() * 0.6 + 0.2,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: Math.random() * 0.02 + 0.008,
+                opacity: Math.random() * 0.55 + 0.35
+            });
+        }
+    }
+
+    function animate() {
+        if (!document.hidden) {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.angle += f.angleSpeed;
+                f.y += f.speedY;
+                f.x += Math.sin(f.angle) * f.drift;
+
+                // Loop smoothly back to top/edges
+                if (f.y > height + f.r) {
+                    f.y = -f.r * 2;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width + f.r) {
+                    f.x = -f.r;
+                } else if (f.x < -f.r) {
+                    f.x = width + f.r;
+                }
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.shadowColor = 'rgba(100, 175, 255, 0.7)';
+                ctx.shadowBlur = 4;
+                ctx.fillStyle = 'rgba(255, 255, 255, ' + f.opacity + ')';
+                ctx.fill();
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    resize();
+    createFlakes();
+    window.addEventListener('resize', function () {
+        resize();
+        createFlakes();
+    });
+    animate();
 })();
 </script>
 
