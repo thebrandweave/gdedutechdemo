@@ -181,6 +181,7 @@
     border: none;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     padding: 10px 0;
+    z-index: 1050;
 }
 
 .dropdown-item {
@@ -193,6 +194,40 @@
 .dropdown-item:hover {
     background: #f3f4f6;
     color: #0078a8;
+}
+
+/* --- Christmas Lights Decoration Under Navbar --- */
+.navbar-christmas-lights {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    pointer-events: none;
+    user-select: none;
+    z-index: 999;
+    line-height: 0;
+    overflow: hidden;
+    transition: width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.navbar.scrolled .navbar-christmas-lights {
+    width: 100%;
+}
+
+.navbar-christmas-lights img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 991px) {
+    .navbar-christmas-lights {
+        width: 90%;
+    }
+    .navbar.scrolled .navbar-christmas-lights {
+        width: 100%;
+    }
 }
 
 </style>
@@ -297,6 +332,9 @@
                 <?php endif; ?>
             </div>
         </div>
+    </div>
+    <div class="navbar-christmas-lights" aria-hidden="true">
+        <img src="./assets/images/christmas-lights.png" alt="">
     </div>
 </nav>
 
